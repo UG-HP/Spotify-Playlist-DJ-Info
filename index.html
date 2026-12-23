@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tempo &amp; Key — BPM and key for your Spotify playlists</title>
+  <meta name="description" content="Connect Spotify and see the BPM, musical key and Camelot code of every song in your playlists.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231ed760'/%3E%3Cg fill='%23000'%3E%3Crect x='7' y='13' width='3' height='6' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='11' width='3' height='10' rx='1.5'/%3E%3Crect x='22' y='14' width='3' height='4' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" id="progress" hidden><span></span></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#/" aria-label="Tempo and Key home">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="var(--accent)"/><g fill="#000"><rect x="7" y="13" width="3" height="6" rx="1.5"/><rect x="12" y="8" width="3" height="16" rx="1.5"/><rect x="17" y="11" width="3" height="10" rx="1.5"/><rect x="22" y="14" width="3" height="4" rx="1.5"/></g></svg>
+        <span>Tempo&nbsp;&amp;&nbsp;Key</span>
+      </a>
+      <div class="nav-right">
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+        <div class="user" id="user" hidden>
+          <img id="user-img" alt="" width="28" height="28">
+          <span id="user-name"></span>
+          <button class="link-btn" id="signout">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- CONNECT -->
+    <section id="view-connect" class="view hero" hidden>
+      <div class="glow" aria-hidden="true"></div>
+      <p class="eyebrow">For playlists, DJ sets &amp; mixes</p>
+      <h1>Every song’s<br><span class="grad">BPM and key.</span></h1>
+      <p class="lede">Connect Spotify, pick a playlist, and see the tempo, musical key and Camelot code of each track. All in your browser.</p>
+      <div class="cta">
+        <button class="btn primary" id="connect-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.36-2.1-10.54-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.6 11.65 1.33.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.96-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.49 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.23 8.34 8.86 8.13 5.17 9.25a1.12 1.12 0 1 1-.65-2.15c4.23-1.28 11.28-1.03 15.72 1.6a1.12 1.12 0 1 1-1.14 1.93Z"/></svg>
+          Connect Spotify
+        </button>
+        <a class="btn ghost" href="#/demo">Try a demo</a>
+      </div>
+      <ul class="features">
+        <li><b>BPM</b><span>Tempo of every track, sortable and filterable.</span></li>
+        <li><b>Key</b><span>Musical key and mode, like A minor or E♭ major.</span></li>
+        <li><b>Camelot</b><span>Colour-coded wheel codes. Tap one to find harmonic matches.</span></li>
+      </ul>
+      <p class="fine">Runs entirely in your browser. No account, no server, no tracking.</p>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view" hidden>
+      <div class="page-head">
+        <h2>Your playlists</h2>
+        <div class="tools">
+          <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="lib-search" type="search" placeholder="Filter playlists" autocomplete="off"></label>
+          <form class="paste" id="paste-form">
+            <input id="paste-input" type="text" placeholder="Paste a playlist link" autocomplete="off" aria-label="Paste a Spotify playlist link">
+            <button class="btn small" type="submit">Open</button>
+          </form>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- PLAYLIST -->
+    <section id="view-playlist" class="view" hidden>
+      <a class="back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg> Playlists</a>
+
+      <div class="pl-head">
+        <div class="pl-cover" id="pl-cover"></div>
+        <div class="pl-info">
+          <p class="eyebrow" id="pl-kind">Playlist</p>
+          <h2 id="pl-title">&nbsp;</h2>
+          <p class="pl-meta" id="pl-meta"></p>
+          <div class="pl-actions">
+            <button class="btn small" id="csv-btn" disabled>Export CSV</button>
+            <a class="btn small ghost" id="open-spotify" target="_blank" rel="noopener" hidden>Open in Spotify</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-l">Average BPM</span><span class="stat-v" id="st-avg">—</span></div>
+        <div class="stat"><span class="stat-l">BPM range</span><span class="stat-v" id="st-range">—</span></div>
+        <div class="stat"><span class="stat-l">Most common key</span><span class="stat-v" id="st-key">—</span></div>
+        <div class="stat"><span class="stat-l">Analysed</span><span class="stat-v" id="st-done">—</span></div>
+      </div>
+
+      <div class="banner" id="banner" hidden></div>
+
+      <div class="filters">
+        <label class="search wide"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="trk-search" type="search" placeholder="Filter by song or artist" autocomplete="off"></label>
+        <div class="compat" id="compat" hidden></div>
+      </div>
+
+      <div class="table" role="table" aria-label="Tracks">
+        <div class="row head" role="row">
+          <button class="th idx" data-sort="idx" aria-label="Sort by position">#</button>
+          <button class="th song" data-sort="name">Title</button>
+          <button class="th c-bpm" data-sort="bpm">BPM</button>
+          <button class="th c-key" data-sort="key">Key</button>
+          <button class="th c-cam" data-sort="cam">Camelot</button>
+          <button class="th c-dur" data-sort="dur">Time</button>
+        </div>
+        <div id="rows" role="rowgroup"></div>
+        <p class="empty" id="empty" hidden>No songs match.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Tempo and key data from <a href="https://reccobeats.com" target="_blank" rel="noopener">ReccoBeats</a>. Playlists and artwork from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a>. Not affiliated with Spotify.</p>
+  </footer>
+
+  <!-- FIRST-RUN SETUP -->
+  <dialog id="setup">
+    <form method="dialog" class="sheet">
+      <h3>One-time setup</h3>
+      <p class="sheet-lede">Spotify needs to know which app is asking. It takes about two minutes and is free.</p>
+      <ol class="steps">
+        <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> and create an app.</li>
+        <li>Under <b>Redirect URIs</b>, add exactly this address:
+          <div class="copyline"><code id="redirect-uri"></code><button type="button" class="btn small ghost" id="copy-redirect">Copy</button></div>
+        </li>
+        <li>Under <b>User Management</b>, add the email of each Spotify account that will use this site.</li>
+        <li>Paste the app’s <b>Client ID</b> below.</li>
+      </ol>
+      <input class="field" id="client-id" type="text" placeholder="Client ID" autocomplete="off" spellcheck="false" aria-label="Spotify Client ID">
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" id="setup-cancel">Cancel</button>
+        <button type="button" class="btn primary" id="setup-save">Save &amp; connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
